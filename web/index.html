@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foolscap</title>
+<link rel="icon" href="/web/icon.svg">
+<link rel="stylesheet" href="/web/style.css">
+<script type="module" src="/web/app.js"></script>
+</head>
+<body>
+<header>
+  <form id="label" class="label">
+    <h1>Foolscap</h1>
+    <p class="line"><label for="game">Game</label>
+      <select id="game">
+        <option value="line:3x3:3">Tic-tac-toe</option>
+        <option value="line:4x4:3:drop">Three in a row, falling, 4 by 4</option>
+        <option value="line:4x4:4:drop" selected>Four in a row, falling, 4 by 4</option>
+        <option value="line:5x4:4:drop">Four in a row, falling, 5 by 4</option>
+        <option value="dots:2x2">Dots and boxes, 2 by 2</option>
+        <option value="dots:3x2">Dots and boxes, 3 by 2</option>
+      </select></p>
+    <p class="line"><label for="first">First move</label>
+      <select id="first">
+        <option value="reader">You</option>
+        <option value="book">The book</option>
+      </select></p>
+  </form>
+  <section class="size" aria-live="polite">
+    <h2 id="headline">Making the book…</h2>
+    <p id="detail"></p>
+    <div class="ruler" aria-hidden="true"><div id="used"></div><span id="limit">300 pages</span></div>
+    <div class="actions">
+      <button type="button" id="open" disabled>Open the PDF</button>
+      <button type="button" id="save" disabled>Save the PDF</button>
+    </div>
+  </section>
+</header>
+
+<main>
+  <section class="book" aria-label="The open book">
+    <svg id="left" class="sheet" role="group"></svg>
+    <svg id="right" class="sheet" role="group"></svg>
+  </section>
+  <aside>
+    <h2 id="now-title">Your game</h2>
+    <p id="now" aria-live="polite"></p>
+    <button type="button" id="start" disabled>Start at number 1</button>
+    <ol id="trail" aria-label="Boards you have been to"></ol>
+    <form id="turn">
+      <label for="number">Turn to number</label>
+      <input id="number" type="number" min="1" step="1" required>
+      <button type="submit">Turn</button>
+    </form>
+    <div class="leaf">
+      <button type="button" id="back">Page back</button>
+      <button type="button" id="forward">Page forward</button>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

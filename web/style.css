@@ -1,0 +1,94 @@
+/* A school exercise book, covered in brown paper, with a label on the front.
+   Blue pen is you, red pencil is the book, here and in the PDF. */
+:root {
+  --cover: #c29a67;
+  --crease: #a67f4f;
+  --ink: #23180c;
+  --sheet: #ffffff;
+  --pen: #1f48a8;
+  --pencil: #c22f35;
+  --line: #b9c7de;
+  --here: #fff3a8;
+  font-family: "Century Schoolbook", "New Century Schoolbook", C059, "Bookman Old Style", Georgia, "DejaVu Serif", serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--cover);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 1.4rem 1.6rem 2.5rem; max-width: 96rem; margin-inline: auto; }
+h1, h2, p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button {
+  padding: .35rem .85rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--sheet);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--here); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+header { display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; align-items: center; margin-bottom: 1.4rem; }
+.label {
+  flex: 0 1 27rem;
+  max-width: 100%;
+  padding: .8rem 1.3rem 1.1rem;
+  background: var(--sheet);
+  outline: 2px solid var(--pencil);
+  outline-offset: -7px;
+  border-radius: 8px;
+}
+.label h1 { text-align: center; font-size: 1.6rem; line-height: 1.5; color: var(--pen); }
+.label .line { display: flex; align-items: baseline; gap: .6rem; border-bottom: 1px solid var(--line); }
+.label .line label { flex: none; width: 5.6rem; }
+.label select { flex: 1; min-width: 0; padding: .35rem 0 .2rem; border: 0; background: none; color: var(--pen); }
+
+.size { flex: 1 1 26rem; }
+.size h2 { font-size: 1.65rem; line-height: 1.25; max-width: 30ch; }
+#detail { margin-top: .3rem; max-width: 68ch; }
+.ruler { position: relative; height: .95rem; margin: .8rem 0 1.6rem; max-width: 34rem; background: rgba(255, 255, 255, .42); border-right: 3px solid var(--ink); }
+#used { height: 100%; width: 0; max-width: 100%; background: repeating-linear-gradient(90deg, #fff 0 2px, #d8d2c8 2px 3px); border: 1px solid var(--ink); border-right-width: 0; }
+#used.over { background: repeating-linear-gradient(90deg, #f7c4c2 0 2px, var(--pencil) 2px 3px); }
+#limit { position: absolute; right: -2px; top: 1.05rem; font-size: .85rem; }
+.actions { display: flex; gap: .6rem; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem; align-items: start; }
+.book { display: grid; grid-template-columns: 1fr 1fr; box-shadow: 0 1px 0 var(--crease), 0 10px 24px -12px rgba(40, 22, 0, .7); background: var(--crease); }
+.sheet { display: block; width: 100%; height: auto; background: var(--sheet); }
+#left { border-right: 1px solid #d9d9d9; }
+.sheet.cover { background: var(--crease); }
+.sheet text { font-family: Helvetica, Arial, "Liberation Sans", sans-serif; }
+.sheet .other { opacity: .42; }
+.sheet .here { fill: var(--here); }
+.sheet .move { cursor: pointer; }
+.sheet .move rect { fill: transparent; }
+.sheet .move:hover rect, .sheet .move:focus-visible rect { fill: var(--pen); }
+.sheet .move:hover text, .sheet .move:focus-visible text { fill: #fff; }
+.sheet .move:focus { outline: none; }
+
+aside h2 { font-size: 1.25rem; }
+#now { margin: .3rem 0 .9rem; min-height: 4.4rem; }
+#now.win { color: var(--pen); font-weight: 700; }
+#now.loss { color: #8d1218; font-weight: 700; }
+#trail { margin: 1rem 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; min-height: 2.2rem; }
+#trail li { padding: .05rem .5rem; background: var(--sheet); }
+#trail li:last-child { background: var(--here); }
+#turn { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding-top: 1rem; border-top: 1px solid var(--crease); }
+#turn label { flex-basis: 100%; }
+#turn input { width: 7rem; padding: .35rem .5rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--sheet); }
+.leaf { display: flex; gap: .4rem; margin-top: .7rem; }
+
+@media (max-width: 62rem) {
+  main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  body { padding: .9rem .9rem 2rem; }
+  .book { grid-template-columns: 1fr; }
+  #left { display: none; }
+  .book.on-left #left { display: block; }
+  .book.on-left #right { display: none; }
+}
